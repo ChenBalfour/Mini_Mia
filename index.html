@@ -7,6 +7,7 @@
     <title>Mini_Mia</title>
     <link rel="stylesheet" href="styles.css">
     <script src="chat.js" defer></script>
+    <script src="rebates.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -92,6 +93,32 @@
           </form>
           <p class="keyboard-hint" id="pop-keyboard">Enter 发送<span>·</span>Shift + Enter 换行</p>
         </footer>
+      </section>
+
+      <section class="rebate-card" aria-labelledby="rebate-title">
+        <header class="rebate-heading">
+          <h2 id="rebate-title">拆返利表</h2>
+          <p>上传返利明细，按供应商导出独立 Excel，打包成 ZIP。</p>
+        </header>
+
+        <form id="rebate-form" class="rebate-form">
+          <div class="rebate-upload">
+            <input id="rebate-file" class="sr-only" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-describedby="rebate-file-help">
+            <label for="rebate-file" class="rebate-file-label">选择 .xlsx 文件</label>
+            <span id="rebate-file-name" class="rebate-file-name">未选择文件</span>
+            <p id="rebate-file-help" class="rebate-note">最大 25 MB。文件由本机 Python 服务处理。</p>
+          </div>
+
+          <fieldset id="rebate-options" class="rebate-options" hidden>
+            <legend class="sr-only">返利表拆分设置</legend>
+            <label>工作表<select id="rebate-sheet"></select></label>
+            <label>表头所在行<input type="number" id="rebate-header" min="1" max="1048576" value="1" required></label>
+            <label>供应商列<select id="rebate-supplier" required></select></label>
+            <button type="submit" class="rebate-submit" disabled>拆分并下载</button>
+          </fieldset>
+
+          <p id="rebate-status" class="rebate-status" role="status" aria-live="polite"></p>
+        </form>
       </section>
     </main>
   </body>

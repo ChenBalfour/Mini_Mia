@@ -283,6 +283,81 @@ button { cursor: pointer; }
 .keyboard-hint { margin-top: .46rem; color: var(--muted); font-size: .75rem; }
 .keyboard-hint span { padding-inline: .35rem; }
 
+.rebate-card {
+  grid-column: 1 / -1;
+  padding: 1.35rem 1.4rem;
+  border: 1px solid #dbe3ee;
+  border-radius: 1.15rem;
+  background: #fff;
+  box-shadow: 0 12px 38px #2637570e, 0 2px 6px #26375709;
+}
+
+.rebate-heading h2 { font-size: 1.125rem; }
+.rebate-heading p { margin-top: .35rem; color: var(--muted); line-height: 1.55; }
+.rebate-form { margin-top: 1rem; }
+
+.rebate-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem .8rem;
+  padding: .85rem;
+  border: 1px dashed #c7d1e3;
+  border-radius: .75rem;
+  background: #f8faff;
+}
+
+.rebate-file-label, .rebate-submit {
+  padding: .52rem .75rem;
+  border: 1px solid #d5def0;
+  border-radius: .5rem;
+  background: #fff;
+  color: #33468e;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.rebate-file-label:hover { background: #eef2ff; }
+.rebate-upload input:focus-visible + label { outline: 2px solid #485acd; outline-offset: 3px; }
+.rebate-upload input:disabled + label { cursor: default; opacity: .65; }
+.rebate-file-name { min-width: 0; overflow-wrap: anywhere; color: #35425b; font-size: .875rem; }
+.rebate-note { flex-basis: 100%; color: var(--muted); font-size: .8rem; }
+
+.rebate-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, 1.25fr) auto;
+  align-items: end;
+  gap: .7rem;
+  min-inline-size: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.rebate-options[hidden] { display: none; }
+.rebate-options label { display: grid; gap: .35rem; min-width: 0; font-size: .875rem; font-weight: 600; }
+.rebate-options select, .rebate-options input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: .4rem .55rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  background: #fff;
+  border: 1px solid #d5def0;
+  border-radius: .5rem;
+}
+
+.rebate-submit { min-height: 2.5rem; color: #fff; background: #4458c2; border-color: #4458c2; }
+.rebate-submit:hover:not(:disabled) { background: #3548a8; }
+.rebate-submit:disabled { cursor: default; color: #586780; background: #e8edf5; border-color: #e8edf5; }
+.rebate-status { margin-top: .7rem; color: #425472; font-size: .875rem; line-height: 1.5; }
+.rebate-status:empty { margin-top: 0; }
+.rebate-status[data-kind="error"] { color: #9d2732; }
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -300,6 +375,8 @@ button { cursor: pointer; }
   .workspace { grid-template-columns: 1fr; gap: 1rem; padding-block: 1rem 1.25rem; }
   .chat { height: clamp(28rem, 72dvh, 38rem); }
   .chat-header, .conversation, .chat-footer { padding-inline: 1rem; }
+  .rebate-card { padding-inline: 1rem; }
+  .rebate-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 26rem) {
