@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f1f4fa">
+    <title>Mini_Mia</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="chat.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <h1>Mini<span>_</span>Mia</h1>
+        </div>
+        <span class="mode" title="当前回复由本地示例逻辑生成">演示模式</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="chat chat-direct" data-chat="direct" aria-labelledby="direct-title">
+        <header class="chat-header">
+          <span class="chat-avatar" aria-hidden="true"><span class="box-icon"></span></span>
+          <div class="chat-heading">
+            <h2 id="direct-title">自营采销Mia</h2>
+            <p>选品、定价与库存</p>
+          </div>
+          <span class="connection" title="计划接入 Dify">Dify <small>待接入</small></span>
+        </header>
+
+        <div class="conversation" tabindex="0" aria-label="自营采销对话记录">
+          <div class="welcome">
+            <span class="message-avatar" aria-hidden="true">M</span>
+            <div class="welcome-content">
+              <div class="welcome-bubble">
+                <h3>你好，我是自营采销 Mia。</h3>
+                <p>有哪款商品需要选品、定价或补货？</p>
+              </div>
+              <div class="suggestions" aria-label="自营采销示例问题">
+                <button type="button">库存还够卖多久？</button>
+                <button type="button">新品上架前怎么评估？</button>
+              </div>
+            </div>
+          </div>
+          <div class="messages" role="log" aria-label="自营采销新消息"></div>
+        </div>
+
+        <footer class="chat-footer">
+          <form class="composer">
+            <label class="sr-only" for="direct-input">给自营采销 Mia 发消息</label>
+            <textarea id="direct-input" rows="2" placeholder="向自营采销 Mia 提问…" aria-describedby="direct-keyboard" required></textarea>
+            <button type="submit" class="send" disabled>发送</button>
+          </form>
+          <p class="keyboard-hint" id="direct-keyboard">Enter 发送<span>·</span>Shift + Enter 换行</p>
+        </footer>
+      </section>
+
+      <section class="chat chat-pop" data-chat="pop" aria-labelledby="pop-title">
+        <header class="chat-header">
+          <span class="chat-avatar" aria-hidden="true"><span class="shop-icon"></span></span>
+          <div class="chat-heading">
+            <h2 id="pop-title">POP采销Mia</h2>
+            <p>商家、店铺与活动</p>
+          </div>
+          <span class="connection" title="计划接入 Python">Python <small>待接入</small></span>
+        </header>
+
+        <div class="conversation" tabindex="0" aria-label="POP 采销对话记录">
+          <div class="welcome">
+            <span class="message-avatar" aria-hidden="true">M</span>
+            <div class="welcome-content">
+              <div class="welcome-bubble">
+                <h3>你好，我是 POP 采销 Mia。</h3>
+                <p>我们可以一起梳理店铺表现和活动准备。</p>
+              </div>
+              <div class="suggestions" aria-label="POP 采销示例问题">
+                <button type="button">商家报名活动前要准备什么？</button>
+                <button type="button">店铺转化下降，先查什么？</button>
+              </div>
+            </div>
+          </div>
+          <div class="messages" role="log" aria-label="POP 采销新消息"></div>
+        </div>
+
+        <footer class="chat-footer">
+          <form class="composer">
+            <label class="sr-only" for="pop-input">给 POP 采销 Mia 发消息</label>
+            <textarea id="pop-input" rows="2" placeholder="向 POP 采销 Mia 提问…" aria-describedby="pop-keyboard" required></textarea>
+            <button type="submit" class="send" disabled>发送</button>
+          </form>
+          <p class="keyboard-hint" id="pop-keyboard">Enter 发送<span>·</span>Shift + Enter 换行</p>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
