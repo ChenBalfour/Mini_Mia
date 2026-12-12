@@ -1,125 +1,156 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f1f4fa">
-    <title>Mini_Mia</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="chat.js" defer></script>
-    <script src="rebates.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">M</span>
-          <h1>Mini<span>_</span>Mia</h1>
-        </div>
-        <span class="mode" title="当前回复由本地示例逻辑生成">演示模式</span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Mini_Mia · 采销工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="workspace.js"></script>
+  <script defer src="sku.js"></script>
+  <script defer src="reimbursements.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4M6 9v6m4-6v6m3-6v6m4-6v6"/></symbol>
+    <symbol id="bill" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5 11 14l5-5"/></symbol>
+    <symbol id="wand" viewBox="0 0 24 24"><path d="M10 4q.9 8.2 8 9-7.1.8-8 9-.9-8.2-8-9 7.1-.8 8-9ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  </svg>
+  <header class="mast">
+    <canvas id="silk" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="bar">
+        <div class="brand">Mini_Mia</div>
+        <div class="connection" id="connection" role="status">连接中</div>
+        <button id="help" class="plain"><svg><use href="#book"/></svg>使用指南</button>
       </div>
-    </header>
-
-    <main class="workspace">
-      <section class="chat chat-direct" data-chat="direct" aria-labelledby="direct-title">
-        <header class="chat-header">
-          <span class="chat-avatar" aria-hidden="true"><span class="box-icon"></span></span>
-          <div class="chat-heading">
-            <h2 id="direct-title">自营采销Mia</h2>
-            <p>选品、定价与库存</p>
+      <div class="intro">
+        <h1>采销工作台</h1>
+        <p class="privacy"><svg><use href="#lock"/></svg>数据仅在本机处理</p>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="desk">
+      <nav aria-label="工作台工具">
+        <button class="plain tab" aria-pressed="true" aria-controls="sku-panel"><svg><use href="#scan"/></svg>SKU 提取</button>
+        <button class="plain tab" aria-pressed="false" aria-controls="receipt-panel"><svg><use href="#bill"/></svg>报销填表</button>
+      </nav>
+      <section class="panel sku" id="sku-panel" aria-label="SKU 提取">
+        <div class="sku-options">
+          <label>提取方式
+            <select id="sku-method">
+              <option value="auto" disabled>智能提取</option>
+              <option value="rules" selected>本地规则</option>
+              <option value="model" disabled>Qwen3-4B</option>
+            </select>
+          </label>
+          <span id="method-hint"></span>
+        </div>
+        <div class="sku-grid">
+          <div class="editor">
+            <div class="editor-top"><label for="sku-input">原始文本</label>
+              <button class="plain sample" id="sku-sample">填入示例</button>
+              <button class="plain" id="sku-clear" disabled><svg><use href="#trash"/></svg>清空</button>
+            </div>
+            <textarea id="sku-input" spellcheck="false" placeholder="粘贴商品信息、聊天记录或表格内容…"></textarea>
+            <div class="editor-foot"><span id="char-count">0 字</span><span class="keys">Ctrl + Enter 提取</span></div>
           </div>
-          <span class="connection" title="计划接入 Dify">Dify <small>待接入</small></span>
-        </header>
-
-        <div class="conversation" tabindex="0" aria-label="自营采销对话记录">
-          <div class="welcome">
-            <span class="message-avatar" aria-hidden="true">M</span>
-            <div class="welcome-content">
-              <div class="welcome-bubble">
-                <h3>你好，我是自营采销 Mia。</h3>
-                <p>有哪款商品需要选品、定价或补货？</p>
-              </div>
-              <div class="suggestions" aria-label="自营采销示例问题">
-                <button type="button">库存还够卖多久？</button>
-                <button type="button">新品上架前怎么评估？</button>
+          <div class="editor result">
+            <div class="editor-top">
+              <label for="sku-output">提取结果</label>
+              <span id="sku-count">0</span>
+              <select id="sku-separator" aria-label="输出格式">
+                <option value="lines">每行一个</option>
+                <option value="commas">英文逗号 (,)</option>
+                <option value="commasZh">中文逗号 (，)</option>
+                <option value="semicolons">英文分号 (;)</option>
+                <option value="semicolonsZh">中文分号 (；)</option>
+              </select>
+            </div>
+            <div class="output-area">
+              <textarea id="sku-output" readonly spellcheck="false"></textarea>
+              <div id="empty-result">
+                <svg viewBox="0 0 64 48"><path d="M6 15V6h10m32 0h10v9m0 18v9H48m-32 0H6v-9"/><path stroke-width="3" d="M15 15v18m8-18v18m4-18v18m11-18v18m10-18v18"/><path d="M19 15v18m13-18v18m11-18v18m9-18v18"/></svg>
+                <span>提取的 SKU 将显示在这里</span>
               </div>
             </div>
           </div>
-          <div class="messages" role="log" aria-label="自营采销新消息"></div>
+          <button class="tool-button primary" id="sku-run"><svg><use href="#wand"/></svg><span>提取 SKU</span></button>
+          <button class="tool-button" id="sku-copy" disabled><svg><use href="#copy"/></svg>复制结果</button>
         </div>
-
-        <footer class="chat-footer">
-          <form class="composer">
-            <label class="sr-only" for="direct-input">给自营采销 Mia 发消息</label>
-            <textarea id="direct-input" rows="2" placeholder="向自营采销 Mia 提问…" aria-describedby="direct-keyboard" required></textarea>
-            <button type="submit" class="send" disabled>发送</button>
-          </form>
-          <p class="keyboard-hint" id="direct-keyboard">Enter 发送<span>·</span>Shift + Enter 换行</p>
-        </footer>
+        <p class="tool-status" id="sku-status" role="status"></p>
       </section>
-
-      <section class="chat chat-pop" data-chat="pop" aria-labelledby="pop-title">
-        <header class="chat-header">
-          <span class="chat-avatar" aria-hidden="true"><span class="shop-icon"></span></span>
-          <div class="chat-heading">
-            <h2 id="pop-title">POP采销Mia</h2>
-            <p>商家、店铺与活动</p>
+      <section class="panel receipts" id="receipt-panel" aria-label="报销填表" hidden>
+        <p class="explain">按交易归组付款截图、发票和水单，取三者最低金额填入费用。</p>
+        <div id="receipt-drop" class="receipt-drop">
+          <svg><use href="#upload"/></svg>
+          <strong>拖入凭证图片，或<label for="receipt-files">选择文件</label></strong>
+          <p id="receipt-help" class="tool-note">支持 PNG、JPG、WebP，最多 100 张，每张不超过 12 MB</p>
+          <input id="receipt-files" class="sr-only" type="file" multiple accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-describedby="receipt-help">
+          <span id="receipt-count" class="tool-note">未选择图片</span>
+        </div>
+        <progress id="receipt-progress" hidden aria-label="识别进度"></progress>
+        <div class="tool-actions">
+          <button id="receipt-recognize" class="tool-button primary" type="button" disabled><svg><use href="#wand"/></svg>批量识别并归组</button>
+          <button id="receipt-export" class="tool-button" type="button" disabled><svg><use href="#down"/></svg>导出 Excel</button>
+          <button id="receipt-group" class="tool-button" type="button" disabled>按已读内容归组</button>
+          <button id="receipt-clear" class="tool-button quiet" type="button" disabled>清空本批</button>
+        </div>
+        <p id="receipt-status" class="tool-status" role="status"></p>
+        <p id="receipt-engine" class="tool-note engine-status">正在检查本机服务…</p>
+        <div id="receipt-review" class="receipt-review" hidden>
+          <div class="review-heading">
+            <p id="receipt-summary"></p>
+            <label><input type="checkbox" id="receipt-filter"> 只看待核对</label>
           </div>
-          <span class="connection" title="计划接入 Python">Python <small>待接入</small></span>
-        </header>
-
-        <div class="conversation" tabindex="0" aria-label="POP 采销对话记录">
-          <div class="welcome">
-            <span class="message-avatar" aria-hidden="true">M</span>
-            <div class="welcome-content">
-              <div class="welcome-bubble">
-                <h3>你好，我是 POP 采销 Mia。</h3>
-                <p>我们可以一起梳理店铺表现和活动准备。</p>
+          <div id="receipt-list" class="receipt-list"></div>
+        </div>
+        <template id="receipt-item-template">
+          <article class="receipt-item">
+            <a class="receipt-preview" target="_blank" rel="noopener"><img alt="" loading="lazy"></a>
+            <div class="receipt-fields">
+              <h3 class="receipt-name"></h3>
+              <p class="receipt-context tool-note"></p>
+              <div class="receipt-inputs">
+                <label class="field-label">凭证类型<select class="receipt-kind"></select></label>
+                <label class="field-label">金额（元）<input class="receipt-amount" type="text" inputmode="decimal" placeholder="0.00" maxlength="14"></label>
+                <label class="field-label">归属组<select class="receipt-assignment"></select></label>
               </div>
-              <div class="suggestions" aria-label="POP 采销示例问题">
-                <button type="button">商家报名活动前要准备什么？</button>
-                <button type="button">店铺转化下降，先查什么？</button>
-              </div>
+              <p class="receipt-row-status tool-note"></p>
+              <p class="receipt-missing tool-note" hidden></p>
+              <button class="tool-button receipt-confirm" type="button" hidden>已核对本组，允许导出</button>
+              <details class="receipt-text-details">
+                <summary>凭证文字</summary>
+                <label class="sr-only">凭证上的文字</label>
+                <textarea class="receipt-text" rows="4" maxlength="12000" placeholder="可以粘贴这张凭证已经识别出的文字"></textarea>
+                <button class="tool-button receipt-parse" type="button">读取这段文字</button>
+              </details>
             </div>
-          </div>
-          <div class="messages" role="log" aria-label="POP 采销新消息"></div>
-        </div>
-
-        <footer class="chat-footer">
-          <form class="composer">
-            <label class="sr-only" for="pop-input">给 POP 采销 Mia 发消息</label>
-            <textarea id="pop-input" rows="2" placeholder="向 POP 采销 Mia 提问…" aria-describedby="pop-keyboard" required></textarea>
-            <button type="submit" class="send" disabled>发送</button>
-          </form>
-          <p class="keyboard-hint" id="pop-keyboard">Enter 发送<span>·</span>Shift + Enter 换行</p>
-        </footer>
+          </article>
+        </template>
       </section>
-
-      <section class="rebate-card" aria-labelledby="rebate-title">
-        <header class="rebate-heading">
-          <h2 id="rebate-title">拆返利表</h2>
-          <p>上传返利明细，按供应商导出独立 Excel，打包成 ZIP。</p>
-        </header>
-
-        <form id="rebate-form" class="rebate-form">
-          <div class="rebate-upload">
-            <input id="rebate-file" class="sr-only" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-describedby="rebate-file-help">
-            <label for="rebate-file" class="rebate-file-label">选择 .xlsx 文件</label>
-            <span id="rebate-file-name" class="rebate-file-name">未选择文件</span>
-            <p id="rebate-file-help" class="rebate-note">最大 25 MB。文件由本机 Python 服务处理。</p>
-          </div>
-
-          <fieldset id="rebate-options" class="rebate-options" hidden>
-            <legend class="sr-only">返利表拆分设置</legend>
-            <label>工作表<select id="rebate-sheet"></select></label>
-            <label>表头所在行<input type="number" id="rebate-header" min="1" max="1048576" value="1" required></label>
-            <label>供应商列<select id="rebate-supplier" required></select></label>
-            <button type="submit" class="rebate-submit" disabled>拆分并下载</button>
-          </fieldset>
-
-          <p id="rebate-status" class="rebate-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-    </main>
-  </body>
+    </div>
+    <footer><span>Mini_Mia <b>v1.1</b></span><span id="engine-state"></span></footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button class="plain" aria-label="关闭指南">×</button></form>
+    <h2 id="guide-title">使用指南</h2>
+    <h3>提取 SKU</h3>
+    <p>粘贴业务文本，按 Ctrl + Enter 提取。结果自动去重、保留前导零和原始顺序，可切换换行、逗号或分号后复制。</p>
+    <p>智能提取会直接处理明确标注的编码清单，复杂句交给本机 Qwen3-4B。首次使用模型需等待加载。含旧款、订单或运单时请核对结果。</p>
+    <h3>填写报销表</h3>
+    <p>上传三类凭证，点击「批量识别并归组」。点缩略图查看原图，可修改类型、金额和归属组。退款、同单多笔或商家冲突需人工确认。</p>
+    <p>Excel 的「报销明细」只计入完整且通过核对的组。「识别与复核」保留全部凭证、缺失信息和原图。</p>
+    <h3>本机运行</h3>
+    <p>切换工具会保留当前内容。刷新或关闭页面前请先复制或导出。使用时保留启动窗口，结束后按 Ctrl + C 退出服务。</p>
+  </dialog>
+</body>
 </html>

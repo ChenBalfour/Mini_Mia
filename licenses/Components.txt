@@ -1,0 +1,9 @@
+Mini_Mia local Windows build
+Qwen3-4B Q4_K_M GGUF (Qwen team), Apache License 2.0
+https://huggingface.co/Qwen/Qwen3-4B-GGUF
+RapidOCR and PP-OCRv4 / PaddleOCR, Apache License 2.0
+https://github.com/RapidAI/RapidOCR
+https://github.com/PaddlePaddle/PaddleOCR
+llama.cpp b7220 CPU, MIT, see llama.cpp.txt and .sku-model/runtime
+https://github.com/ggml-org/llama.cpp
+CPython, see runtime/LICENSE.txt. See also the respective packages' license files and metadata in runtime/packages.
